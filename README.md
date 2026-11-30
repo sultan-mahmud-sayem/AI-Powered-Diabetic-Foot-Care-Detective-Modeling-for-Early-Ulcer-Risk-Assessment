@@ -1,6 +1,6 @@
 # AI-Powered Diabetic Foot Care: Detective Modeling for Early Ulcer Risk Assessment
 
-A deep learning–based **Clinical Decision Support System (CDSS)** for automated early detection of Diabetic Foot Ulcers (DFUs) from standard RGB foot photographs. Developed as a B.Sc. in Computer Science and Engineering thesis project at Daffodil International University (2026), this repository benchmarks four transfer-learning CNN architectures alongside a custom dual-branch **Hybrid Fusion Model (EfficientNetB0 + DenseNet121)** integrated with Explainable AI (**Grad-CAM** and **LIME**).
+A deep learning–based **Clinical Decision Support System (CDSS)** for automated early detection of Diabetic Foot Ulcers (DFUs) from standard RGB foot photographs. Developed as a B.Sc. in Computer Science & Engineering thesis project. This repository documents the complete machine learning lifecycle: from data preprocessing and transfer learning to model ensembling and visual explainability.
 
 > **Clinical Disclaimer:** This software is designed strictly as an assistive screening tool for healthcare workers and researchers, not as a standalone diagnostic device. Final clinical decisions must always be made by qualified medical professionals.
 
@@ -9,7 +9,7 @@ A deep learning–based **Clinical Decision Support System (CDSS)** for automate
 ## 1. Dataset & Preprocessing Pipeline
 
 ### Dataset Overview
-The dataset is sourced from Kaggle ([Diabetic Foot Ulcer (DFU) Dataset](https://www.kaggle.com/datasets/laithjj/diabetic-foot-ulcer-dfu)) and contains **1,055 labeled skin patch images** resized to `224 × 224 × 3` pixels:
+The dataset is sourced from Kaggle ([Diabetic Foot Ulcer (DFU) Dataset](https://www.kaggle.com/datasets/laithjj/diabetic-foot-ulcer-dfu)) and contains **1,055 labeled skin patch images** resized to 224 × 224 pixels. Images are strictly divided into training, validation, and test subsets to prevent data leakage:
 
 | Split | Ratio | Image Count | Purpose |
 | :--- | :---: | :---: | :--- |
@@ -24,7 +24,7 @@ To standardize varying lighting conditions, skin tones, and camera noise prior t
 2. **Gamma Correction ($\gamma = 1.2$):** Adjusts luminance and exposure consistency across diverse lighting setups.
 3. **Non-Local Means Denoising:** Applied via `cv2.fastNlMeansDenoisingColored` (`h=10`, `hColor=10`) to suppress sensor noise while preserving fine tissue texture.
 
-![Preprocessing Pipeline](assets/preprocessing_pipeline.png)
+![Preprocessing Pipeline](assets/methodology_diagram.png)
 
 ---
 
@@ -60,24 +60,24 @@ All five models were evaluated on the identical unseen test set of **211 images*
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | False Negatives (Ulcer) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **MobileNetV2** | **99.53%** | **0.9953** | **0.9953** | **0.9953** | 0.9995 | **0 / 94** |
-| **EfficientNetB0** | 99.05% | 0.9905 | 0.9905 | 0.9905 | 0.9990 | 1 / 94 |
+| **EfficientNetB0** | 99.05% | 0.9905 | 0.9915 | 0.9905 | 0.9990 | 1 / 94 |
 | **Hybrid (EffNetB0 + DenseNet121)** | 98.58% | 0.9831 | 0.9915 | 0.9858 | **0.9996** | 2 / 94 |
 | **ResNet50** | 98.10% | 0.9810 | 0.9810 | 0.9810 | 0.9970 | 2 / 94 |
 | **DenseNet121** | 98.10% | 0.9810 | 0.9810 | 0.9810 | 0.9985 | 2 / 94 |
 
-* **Key Takeaway:** **MobileNetV2** achieved the highest overall classification accuracy (**99.53%**) with **zero false negatives** on ulcer cases, making it ideal for lightweight mobile deployment. The **Hybrid Model** achieved the highest discriminative separability (**0.9996 ROC-AUC**).
+* **Key Takeaway:** **MobileNetV2** achieved the highest overall classification accuracy (**99.53%**) with **zero false negatives** on ulcer cases, making it ideal for lightweight mobile deployment and clinical screening.
 
 ---
 
 ## 4. Explainable AI (XAI) & Limitations
 
 ### Visual Interpretability (Grad-CAM & LIME)
-To ensure clinical transparency rather than black-box predictions, **Grad-CAM** and **LIME** were applied to the Hybrid Model. Both methods confirm that predictions focus directly on ulcerated wound beds and tissue discoloration rather than background artifacts.
+To ensure clinical transparency rather than black-box predictions, **Grad-CAM** and **LIME** were applied to the Hybrid Model. Both methods confirm that predictions focus directly on ulcerated wound regions rather than irrelevant background artifacts.
 
-![XAI Explanations](assets/xai_explanations.png)
+![XAI Explanations](assets/xai_explanations.png.png)
 
 ### Current Limitations & Future Work
-* **Dataset Scale:** Evaluated on 1,055 images from a single public benchmark; multi-center clinical datasets across diverse skin tones and lighting environments are needed for broader generalization.
+* **Dataset Scale:** Evaluated on 1,055 images from a single public benchmark; multi-center clinical datasets across diverse skin tones and lighting environments are needed for broader generalizability.
 * **Binary Classification Only:** Distinguishes `Ulcer` vs. `Healthy Skin` without grading wound severity (e.g., Wagner Ulcer Classification Scale) or infection/ischemia subtypes.
 * **Frozen Backbone Weights:** Pretrained ImageNet layers remained frozen; selective fine-tuning of upper convolutional blocks on larger clinical cohorts is planned for future iterations.
 * **Pre-Clinical Validation:** Tested offline in a controlled environment; prospective clinical trials and mobile edge deployment remain future milestones.
@@ -88,6 +88,12 @@ To ensure clinical transparency rather than black-box predictions, **Grad-CAM** 
 
 ### 1. Clone the Repository & Install Dependencies
 ```bash
-git clone [https://github.com/sultan-mahmud-sayem/AI-Powered-Diabetic-Foot-Care-Detective-Modeling-for-Early-Ulcer-Risk-Assessment.git](https://github.com/sultan-mahmud-sayem/AI-Powered-Diabetic-Foot-Care-Detective-Modeling-for-Early-Ulcer-Risk-Assessment.git)
+git clone https://github.com/sultan-mahmud-sayem/AI-Powered-Diabetic-Foot-Care-Detective-Modeling-for-Early-Ulcer-Risk-Assessment.git
 cd AI-Powered-Diabetic-Foot-Care-Detective-Modeling-for-Early-Ulcer-Risk-Assessment
 pip install -r requirements.txt
+```
+
+### 2. Launch the Streamlit Application
+```bash
+streamlit run app.py
+```
