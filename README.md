@@ -21,7 +21,7 @@ The dataset is sourced from Kaggle ([Diabetic Foot Ulcer (DFU) Dataset](https://
 ### Three-Stage Image Enhancement
 To standardize varying lighting conditions, skin tones, and camera noise prior to model training, all images pass through a custom three-step OpenCV pipeline:
 1. **CLAHE (Contrast Limited Adaptive Histogram Equalization):** Applied in LAB color space (`clipLimit=2.0`, `tileGridSize=(8, 8)`) to sharpen local wound boundaries without over-amplifying background noise.
-2. **Gamma Correction ($\gamma = 1.2$):** Adjusts luminance and exposure consistency across diverse lighting setups.
+2. **Gamma Correction (γ = 1.2):** Adjusts luminance and exposure consistency across diverse lighting setups.
 3. **Non-Local Means Denoising:** Applied via `cv2.fastNlMeansDenoisingColored` (`h=10`, `hColor=10`) to suppress sensor noise while preserving fine tissue texture.
 
 ![Preprocessing Pipeline](assets/methodology_diagram.png)
@@ -60,7 +60,7 @@ All five models were evaluated on the identical unseen test set of **211 images*
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | False Negatives (Ulcer) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **MobileNetV2** | **99.53%** | **0.9953** | **0.9953** | **0.9953** | 0.9995 | **0 / 94** |
-| **EfficientNetB0** | 99.05% | 0.9905 | 0.9915 | 0.9905 | 0.9990 | 1 / 94 |
+| **EfficientNetB0** | 99.05% | 0.9905 | 0.9905 | 0.9905 | 0.9990 | 1 / 94 |
 | **Hybrid (EffNetB0 + DenseNet121)** | 98.58% | 0.9831 | 0.9915 | 0.9858 | **0.9996** | 2 / 94 |
 | **ResNet50** | 98.10% | 0.9810 | 0.9810 | 0.9810 | 0.9970 | 2 / 94 |
 | **DenseNet121** | 98.10% | 0.9810 | 0.9810 | 0.9810 | 0.9985 | 2 / 94 |
@@ -93,7 +93,5 @@ cd AI-Powered-Diabetic-Foot-Care-Detective-Modeling-for-Early-Ulcer-Risk-Assessm
 pip install -r requirements.txt
 ```
 
-### 2. Launch the Streamlit Application
-```bash
-streamlit run app.py
-```
+### 2. Open and Run the Jupyter Notebook
+Open [`DFU_Final_Code.ipynb`](DFU_Final_Code.ipynb) in Google Colab or a local Jupyter environment, then run the notebook cells in order. In Colab, use **File → Open notebook → GitHub** and enter this repository URL, or open the notebook directly from the repository.
