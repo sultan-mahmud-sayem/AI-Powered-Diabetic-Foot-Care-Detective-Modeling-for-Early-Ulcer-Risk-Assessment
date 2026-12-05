@@ -4,6 +4,10 @@ A deep learning–based **Clinical Decision Support System (CDSS)** for automate
 
 > **Clinical Disclaimer:** This software is designed strictly as an assistive screening tool for healthcare workers and researchers, not as a standalone diagnostic device. Final clinical decisions must always be made by qualified medical professionals.
 
+## Bachelor’s Thesis
+
+[Download the Bachelor’s Thesis (PDF)](Bachelor_Thesis_Sultan_Mahmud.pdf)
+
 ---
 
 ## 1. Dataset & Preprocessing Pipeline
